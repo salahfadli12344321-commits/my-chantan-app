@@ -15,18 +15,23 @@ const products: Product[] = [
 const collections = [
   { title: "المحافظ", text: "أناقة عملية لكل يوم", image: "/assets/collection-wallets.webp", target: "products" },
   { title: "الحقائب", text: "مساحة لما يهمك", image: "/assets/collection-bags.webp", target: "products" },
-  { title: "التفاصيل الصغيرة", text: "اللمسة التي تكمّل الإطلالة", image: "/assets/collection-small-details.webp", target: "products" },
+  { title: "التفاصيل الصغيرة", text: "اللمسة التي تكمّل الإطلالة", image: "/asset/base.png", target: "products" },
 ]
 
 function EditorialAccessoriesHero() {
   return <section className="relative px-4 pt-24 sm:px-7 sm:pt-28 lg:px-10 lg:pt-32">
     <div className="hero-frame relative mx-auto flex min-h-[76svh] max-w-[1480px] items-end overflow-hidden rounded-[1.4rem] sm:min-h-[82svh] sm:rounded-[2rem]">
-      <img src="/assets/accessories-hero.webp" alt="اختيارات Aurateck من الإكسسوارات النسائية" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <img src="/asset/base.png" alt="اختيارات Aurateck من الإكسسوارات النسائية" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
       <div className="relative z-10 max-w-3xl px-6 pb-10 pt-28 text-white sm:px-12 sm:pb-16 lg:px-20 lg:pb-20">
         <p className="mb-5 text-xs tracking-[.28em] text-[#d8b18a]">AURATECK · MOROCCO</p>
-        <h1 className="max-w-3xl text-5xl font-medium leading-[1.12] tracking-[-.04em] sm:text-7xl lg:text-[6.6rem]">Aurateck للإكسسوارات<br /><span className="text-[#e4c6a7]">تفاصيل صغيرة، حضور لا يُنسى.</span></h1>
-        <p className="mt-6 max-w-lg text-base leading-8 text-white/80 sm:text-lg">محافظ وحقائب وقطع مختارة لترافق إطلالتك كل يوم.</p>
+<h1 className="max-w-3xl text-4xl font-medium leading-[1.12] sm:text-6xl lg:text-[4.5rem] color:white">
+  Aurateck للإكسسوارات
+  <br />
+  alt="Aurateck jewelry"
+  className="mt-4 w-32 sm:w-40 lg:w-48 rounded-xl object-cover shadow-lg"
+</h1>
+<p className="mt-6 max-w-lg text-base leading-8 text-white/80 sm:text-lg">محافظ وحقائب وقطع مختارة لترافق إطلالتك كل يوم.</p>
         <a href="#products" className="mt-8 inline-flex min-h-12 items-center gap-4 border-b border-[#d8b18a] pb-2 text-sm font-medium transition-colors hover:text-[#e4c6a7]">اكتشفي المجموعة <ArrowLeft size={17} /></a>
       </div>
       <div className="absolute bottom-7 end-7 hidden items-center gap-3 text-xs tracking-widest text-white/75 md:flex"><span className="h-px w-12 bg-white/60" /> EDITION 01</div>
@@ -53,7 +58,7 @@ function CompactCollectionsMenu() {
 }
 
 function CuratedProductEdit({ onChoose }: { onChoose: (p: Product) => void }) {
-  return <section id="products" className="scroll-mt-20 px-5 py-24 sm:px-8 md:py-36"><div className="mx-auto max-w-6xl"><MotionReveal><div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="section-kicker">مختارة بعناية · 06 قطع</p><h2 className="section-title mt-3">إضافة صغيرة، فرق كبير.</h2></div><p className="max-w-xs text-sm leading-7 text-white/55">كل قطعة لها طابعها؛ اختاري لونك ثم أكملي طلبك بخطوات بسيطة.</p></div></MotionReveal>
+  return <section id="products" className="scroll-mt-20 px-5 py-24 sm:px-8 md:py-36"><div className="mx-auto max-w-6xl"><MotionReveal><div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="section-kicker">مختارة بعناية · 06 قطع</p><h2 className="section-title mt-3">إضافة صغيرة، فرق كبير.</h2></div><p className="max-w-xs text-sm leading-7 text-white">كل قطعة لها طابعها؛ اختاري لونك ثم أكملي طلبك بخطوات بسيطة.</p></div></MotionReveal>
       <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-7 lg:grid-cols-3 lg:gap-y-16">{products.map((p, i) => <MotionReveal key={p.id} delay={(i % 3) * 0.06}><article className={`product-row group ${i % 3 === 1 ? "lg:mt-9" : ""}`}><a href="#order" onClick={() => onChoose(p)} className="product-image relative block overflow-hidden rounded-xl bg-[#181615]"><img src={p.image} alt={p.name} className="aspect-[.84] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]" /><span className="absolute bottom-3 start-3 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[10px] tracking-wide text-white backdrop-blur">{p.category}</span></a><div className="flex items-start justify-between gap-2 pt-4"><div><h3 className="text-lg font-medium sm:text-xl">{p.name}</h3><p className="mt-1 text-xs leading-6 text-white/55 sm:text-sm">{p.description}</p></div><span className="shrink-0 text-sm text-[#dfb995]">{p.price} درهم</span></div><button type="button" onClick={() => onChoose(p)} className="mt-4 inline-flex items-center gap-2 border-b border-white/20 pb-1 text-xs transition-colors hover:border-[#d8b18a] hover:text-[#e4c6a7]">اطلبيها الآن <ArrowLeft size={14} /></button></article></MotionReveal>)}</div>
     </div></section>
 }
@@ -104,5 +109,5 @@ export default function Index() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const onScroll = () => setScrolled(window.scrollY > 36); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll) }, [])
   const choose = (p: Product) => { setSelected(p); document.getElementById("order")?.scrollIntoView({ behavior: "smooth" }) }
-  return <main id="top" className="min-h-screen overflow-hidden bg-background text-foreground" dir="rtl"><header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-white/10 bg-[#10100f]/90 py-2 backdrop-blur-xl" : "bg-transparent py-4"}`}><div className="mx-auto flex max-w-[1480px] items-center justify-between px-7 sm:px-12"><a href="#top" className="font-display text-xl tracking-[.16em]">AURATECK<span className="ms-2 text-xs tracking-normal text-[#d8b18a]">إكسسوارات</span></a><a href="#order" className="inline-flex items-center gap-2 border-b border-[#c49a73]/80 pb-1 text-xs transition-colors hover:text-[#dfb995]">اطلبي قطعتك <ArrowLeft size={14} /></a></div></header><EditorialAccessoriesHero /><CompactCollectionsMenu /><CuratedProductEdit onChoose={choose} /><LumaBrandStory /><GiftReadyDetails /><SimpleOrderRequest selected={selected} onSelect={setSelected} /><CustomerVoices /><DeliveryAndContactFooter /></main>
+  return <main id="top" className="min-h-screen overflow-hidden text-foreground" dir="rtl"><header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-white/10 bg-[#10100f]/90 py-2 backdrop-blur-xl" : "bg-transparent py-4"}`}><div className="mx-auto flex max-w-[1480px] items-center justify-between px-7 sm:px-12"><a href="#top" className="font-display text-xl tracking-[.16em]">AURATECK<span className="ms-2 text-xs tracking-normal text-[#d8b18a]">إكسسوارات</span></a><a href="#order" className="inline-flex items-center gap-2 border-b border-[#c49a73]/80 pb-1 text-xs transition-colors hover:text-[#dfb995]">اطلبي قطعتك <ArrowLeft size={14} /></a></div></header><EditorialAccessoriesHero /><CompactCollectionsMenu /><CuratedProductEdit onChoose={choose} /><LumaBrandStory /><GiftReadyDetails /><SimpleOrderRequest selected={selected} onSelect={setSelected} /><CustomerVoices /><DeliveryAndContactFooter /></main>
 }
